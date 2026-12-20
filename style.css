@@ -87,7 +87,7 @@ body.locked {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: var(--bg-ivory);
+  background-color: #241612;
 }
 
 @media (min-width: 900px) {
@@ -116,6 +116,7 @@ body.locked {
     background-size: cover;
     background-position: center 25%;
     transform: scale(1.03);
+    animation: slowKenBurns 18s ease-in-out infinite alternate;
   }
 
   .left-showcase-overlay {
@@ -167,13 +168,57 @@ body.locked {
   }
 }
 
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+/* ==================== VIDEO BACKGROUND TETAP (PANEL KANAN) ==================== */
+.panel-video-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #241612;
+}
+
+@media (min-width: 900px) {
+  .panel-video-bg {
+    width: 460px;
+  }
+}
+
+.panel-video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.panel-video-bg video.is-loop-fading {
+  opacity: 0.78;
+}
+
 /* ==================== PRELOADER, VIDEO MOTION & OVERLAY TEKS ==================== */
 .preloader {
   position: relative;
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 100dvh;
+  min-height: 100vh;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -320,6 +365,8 @@ body.locked {
 }
 
 .main-visible {
+  position: relative;
+  z-index: 2;
   display: block;
   opacity: 1;
   transition: opacity 0.8s ease;
@@ -382,45 +429,193 @@ body.locked {
   display: none;
 }
 
-/* ==================== SECTIONS, BACKGROUND & LAYOUT ==================== */
+/* ==================== SECTIONS & POLA SELANG-SELING ==================== */
 .section {
+  position: relative;
   padding: 4.5rem 1.25rem;
   text-align: center;
 }
 
 .container {
+  position: relative;
+  z-index: 2;
   max-width: 760px;
   margin: 0 auto;
 }
 
-.section>.container,
-.footer>.container {
-  position: relative;
-  z-index: 2;
+/* ==================== GANJIL (1, 3, 5, 7): SOLID / TIDAK TRANSPARAN ==================== */
+.right-panel .sec-bg-verse {
+  padding: 2rem 0.9rem 3.5rem;
+  background-color: #3a1d17;
+  background-image: url("assets/bg-ukiran-bali.jpg");
+  background-size: 460px auto;
+  background-repeat: repeat-y;
+  background-position: center top;
 }
 
-.sec-bg-event {
+.right-panel .sec-bg-event {
   background:
-    radial-gradient(circle at 50% 0%, rgba(180, 138, 62, 0.2), transparent 65%),
-    linear-gradient(180deg, #efe5d5 0%, #faf6ef 100%);
-}
-
-.sec-bg-rsvp {
-  position: relative;
-  background:
-    linear-gradient(90deg,
-      rgba(78, 51, 76, 0.14) 0%,
-      transparent 18%,
-      transparent 82%,
-      rgba(78, 51, 76, 0.14) 100%),
+    linear-gradient(90deg, rgba(78, 51, 76, 0.14) 0%, transparent 18%, transparent 82%, rgba(78, 51, 76, 0.14) 100%),
     #f2eadc;
+  color: var(--text-dark);
 }
 
-.sec-bg-gift {
+/* ==================== SECTION 5: TANDA KASIH / AMPLOP DIGITAL (GOLDEN RATIO) ==================== */
+.right-panel .sec-bg-gift {
+  padding: 4.25rem 1.25rem 4.75rem;
   background:
-    radial-gradient(circle at 85% 20%, rgba(180, 138, 62, 0.16), transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(124, 86, 120, 0.12), transparent 55%),
-    #faf6ef;
+    radial-gradient(circle at 50% 15%, rgba(229, 193, 108, 0.16), transparent 60%),
+    linear-gradient(180deg, #5a4437 0%, #48352a 100%);
+  color: #fff8ee;
+}
+
+.right-panel .sec-bg-gift>.container>.section-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f3d68a;
+  margin-bottom: 0.62rem;
+}
+
+.right-panel .sec-bg-gift>.container>h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.48rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin: 0 auto 1rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.right-panel .sec-bg-gift .divider-bali {
+  margin: 0 auto 1.35rem;
+  color: #f3d68a;
+}
+
+.right-panel .sec-bg-gift>.container>.lead-text {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.618;
+  color: rgba(255, 248, 238, 0.9);
+  max-width: 370px;
+  margin: 0 auto 2.25rem;
+}
+
+.right-panel .sec-bg-gift .gift-grid {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+  .right-panel .sec-bg-gift .gift-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.right-panel .sec-bg-gift .gift-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.62rem 1rem 1.35rem;
+  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.97);
+  color: var(--text-dark);
+  border: 1.5px solid rgba(243, 214, 138, 0.55);
+  box-shadow: 0 12px 26px rgba(24, 14, 8, 0.26);
+}
+
+.right-panel .sec-bg-gift .acc-number {
+  font-family: var(--font-serif);
+  font-size: 1.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0.55rem 0 0.25rem;
+  color: var(--text-dark);
+}
+
+.right-panel .sec-bg-gift .acc-holder {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.right-panel .sec-bg-gift .btn-copy {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.58rem 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.right-panel .sec-bg-footer {
+  padding: 3.5rem 1.1rem 5.5rem;
+  background:
+    linear-gradient(90deg, rgba(78, 51, 76, 0.24) 0%, transparent 16%, transparent 84%, rgba(78, 51, 76, 0.24) 100%),
+    #ede2d0;
+  border-top: 1px solid var(--border-ornament);
+  text-align: center;
+}
+
+/* ==================== GENAP (2, 4, 6): TRANSPARAN / VIDEO TERLIHAT ==================== */
+.right-panel .section.is-even>.container>.section-tag,
+.right-panel .section.is-even>.container>h2,
+.right-panel .section.is-even>.container>.lead-text,
+.right-panel .section.is-even>.container>.reveal>.section-tag,
+.right-panel .section.is-even>.container>.reveal>h2 {
+  color: #fff8ee;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.right-panel .sec-bg-couple-arch {
+  padding: 3.5rem 1.1rem 4.2rem;
+  background: rgba(42, 27, 22, 0.42);
+  border-top: 1px solid rgba(243, 214, 138, 0.24);
+}
+
+.right-panel .sec-bg-rsvp {
+  background: rgba(48, 30, 44, 0.56);
+  border-top: 1px solid rgba(243, 214, 138, 0.24);
+  color: #fff8ee;
+}
+
+.right-panel .sec-bg-rsvp .form-status {
+  color: #f7e4b5;
+}
+
+.right-panel .sec-bg-rsvp .wish-item,
+.right-panel .sec-bg-rsvp .summary-chip {
+  color: var(--text-dark);
+}
+
+.right-panel .sec-bg-gallery {
+  background: rgba(34, 22, 17, 0.62);
+  border-top: 1px solid rgba(243, 214, 138, 0.24);
+  color: #fff8ee;
+}
+
+.right-panel .sec-bg-couple-arch .arch-unified-card,
+.right-panel .sec-bg-event .event-card,
+.right-panel .sec-bg-gift .gift-card {
+  background: rgba(255, 253, 249, 0.96);
+  color: var(--text-dark);
+}
+
+.right-panel .sec-bg-couple-arch .arch-unified-card h2,
+.right-panel .sec-bg-event .event-card h2,
+.right-panel .sec-bg-gift .gift-card h2,
+.right-panel .sec-bg-couple-arch .arch-unified-card .section-tag,
+.right-panel .sec-bg-event .event-card .section-tag,
+.right-panel .sec-bg-gift .gift-card .section-tag {
+  color: var(--gold-dark);
+  text-shadow: none;
 }
 
 .om-swastiastu {
@@ -451,10 +646,131 @@ body.locked {
   color: var(--text-muted);
 }
 
-.address {
-  font-size: 0.85rem;
-  color: var(--gold-dark);
-  margin-top: 0.5rem;
+/* ==================== REPLAYABLE IN / OUT SECTION ANIMATIONS ==================== */
+.replay-section .container {
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s ease;
+}
+
+.replay-section:not(.in-focus) .container {
+  opacity: 0.14;
+  transform: translateY(34px) scale(0.98);
+  filter: blur(1.5px);
+}
+
+.replay-section.is-exiting .container {
+  opacity: 0.18;
+  transform: translateY(-28px) scale(0.975);
+  filter: blur(1.5px);
+}
+
+.replay-section.in-focus .container {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.replay-section .reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.replay-section.in-focus .reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.replay-section.is-exiting .reveal {
+  opacity: 0.25;
+  transform: translateY(-18px) scale(0.985);
+}
+
+.replay-section.in-focus .arch-person:nth-of-type(1) {
+  transition-delay: 0.08s;
+}
+
+.replay-section.in-focus .arch-ampersand {
+  transition-delay: 0.16s;
+}
+
+.replay-section.in-focus .arch-person:nth-of-type(2) {
+  transition-delay: 0.24s;
+}
+
+.replay-section.in-focus .gift-card:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.replay-section.in-focus .gift-card:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.replay-section.in-focus .time-box {
+  animation: pulseBoxIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.replay-section.in-focus .time-box:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.replay-section.in-focus .time-box:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.replay-section.in-focus .time-box:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+.replay-section.in-focus .time-box:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes pulseBoxIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.replay-section.in-focus .meru-crest-svg {
+  animation: crestFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes crestFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .replay-section .container,
+  .replay-section .reveal,
+  .replay-section .time-box,
+  .replay-section .meru-crest-svg,
+  .left-showcase-bg {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }
 
 /* ==================== EVENT & COUNTDOWN ==================== */
@@ -630,7 +946,7 @@ body.locked {
   color: var(--text-muted);
 }
 
-/* ==================== AMPLOP DIGITAL ==================== */
+/* ==================== AMPLOP DIGITAL & LOGO BCA ==================== */
 .gift-grid {
   display: grid;
   gap: 1.15rem;
@@ -649,6 +965,27 @@ body.locked {
   border: 1.5px solid var(--border-ornament);
   border-radius: 16px;
   padding: 1.5rem 1.25rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gift-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(44, 36, 27, 0.1);
+}
+
+.bank-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.bank-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .bank-name {
@@ -678,14 +1015,7 @@ body.locked {
   font-size: 0.82rem;
 }
 
-/* ==================== GALERI OUR MOMENTS (FADE + HIDE STRIP + GESER TANPA SCROLLBAR) ==================== */
-.sec-bg-gallery {
-  background:
-    radial-gradient(circle at 50% 15%, rgba(229, 193, 108, 0.16), transparent 60%),
-    linear-gradient(180deg, #5a4437 0%, #48352a 100%);
-  color: #fff8ee;
-}
-
+/* ==================== GALERI OUR MOMENTS ==================== */
 .sec-bg-gallery .section-tag {
   color: #f3d68a;
 }
@@ -811,7 +1141,6 @@ body.locked {
   right: 10px;
 }
 
-/* Strip Thumbnail: Bisa digeser kiri-kanan tanpa scrollbar & bisa di-hide */
 .moments-thumbs-strip {
   display: flex;
   gap: 0.5rem;
@@ -912,7 +1241,6 @@ body.locked {
   border-radius: 12px;
   border: 1.5px solid var(--border-ornament);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  transition: transform 0.28s ease, opacity 0.28s ease;
 }
 
 .lb-figure figcaption {
@@ -961,21 +1289,7 @@ body.locked {
   transform: translateY(-50%);
 }
 
-/* ==================== SCROLL REVEAL ==================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ==================== COVER AWAL SEBELUM ANIMASI MUNCUL ==================== */
+/* ==================== COVER AWAL ==================== */
 .cover-stage {
   position: relative;
   z-index: 6;
@@ -1018,7 +1332,7 @@ body.locked {
   z-index: 3;
   width: 100%;
   max-width: 390px;
-  padding: 1.25rem 1.35rem calc(1.45rem + env(safe-area-inset-bottom, 0px));
+  padding: 2rem 1.5rem 2.4rem;
   margin-top: auto;
   text-align: center;
   color: #ffffff;
@@ -1035,13 +1349,13 @@ body.locked {
 .cover-couple-name {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.5rem, 4.2vw, 2.05rem);
+  font-size: clamp(1.55rem, 4.2vw, 2.05rem);
   font-weight: 500;
   letter-spacing: 0.03em;
-  line-height: 1.18;
+  line-height: 1.2;
   white-space: nowrap;
   color: #ffffff;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
 }
 
@@ -1054,7 +1368,7 @@ body.locked {
 }
 
 .cover-guest-box {
-  margin-top: 0.95rem;
+  margin-top: 1.35rem;
 }
 
 .cover-guest-label {
@@ -1066,10 +1380,10 @@ body.locked {
 
 .cover-guest-name {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0.25rem 0 0.2rem;
+  margin: 0.35rem 0 0.25rem;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
@@ -1082,15 +1396,15 @@ body.locked {
 }
 
 .cover-open-btn {
-  margin-top: 0.95rem;
+  margin-top: 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.5rem;
+  padding: 0.65rem 1.55rem;
   border-radius: 10px;
   border: 1px solid rgba(243, 214, 138, 0.72);
-  background: rgba(54, 36, 15, 0.68);
+  background: rgba(54, 36, 15, 0.62);
   backdrop-filter: blur(6px);
   color: #ffffff;
   font-family: var(--font-sans);
@@ -1184,17 +1498,16 @@ body.locked {
 }
 
 /* ==================== SECTION BAIT RGWEDA & MONOGRAM ==================== */
-.sec-bg-verse {
-  padding-top: 2rem;
-  padding-bottom: 3.5rem;
-  background:
-    linear-gradient(90deg,
-      rgba(78, 51, 76, 0.14) 0%,
-      transparent 12%,
-      transparent 88%,
-      rgba(78, 51, 76, 0.14) 100%),
-    radial-gradient(circle at 50% 65%, rgba(229, 193, 108, 0.18), transparent 65%),
-    #faf6ef;
+.sec-bg-verse>.container {
+  background: rgba(250, 246, 239, 0.94);
+  border: 1px solid rgba(180, 138, 62, 0.35);
+  border-radius: 22px;
+  padding: 1.35rem 1rem 1.85rem;
+  box-shadow:
+    0 18px 40px rgba(24, 12, 8, 0.42),
+    0 0 0 1px rgba(243, 214, 138, 0.25),
+    inset 18px 0 26px -18px rgba(44, 24, 14, 0.26),
+    inset -18px 0 26px -18px rgba(44, 24, 14, 0.26);
 }
 
 .couple-monogram {
@@ -1271,18 +1584,6 @@ body.locked {
 }
 
 /* ==================== SECTION GABUNGAN: OM SWASTIASTU + MEMPELAI ==================== */
-.sec-bg-couple-arch {
-  padding: 3.5rem 1.1rem 4.2rem;
-  background:
-    linear-gradient(90deg,
-      rgba(78, 51, 76, 0.28) 0%,
-      rgba(124, 86, 120, 0.1) 14%,
-      rgba(124, 86, 120, 0.1) 86%,
-      rgba(78, 51, 76, 0.28) 100%),
-    radial-gradient(circle at 50% 25%, rgba(229, 193, 108, 0.2), transparent 65%),
-    #f2eadc;
-}
-
 .arch-unified-card {
   max-width: 410px;
   margin: 0 auto;
@@ -1359,10 +1660,11 @@ body.locked {
   text-align: center;
 }
 
+/* Bingkai Oval Ganda (Garis Putih Dalam + Emas Luar) */
 .oval-portrait-frame {
   position: relative;
-  width: 210px;
-  height: 248px;
+  width: 248px;
+  height: 274px;
   margin: 0 auto 0.75rem;
   display: flex;
   align-items: center;
@@ -1370,20 +1672,26 @@ body.locked {
 }
 
 .oval-photo-inner {
-  width: 164px;
-  height: 214px;
+  position: relative;
+  z-index: 2;
+  width: 194px;
+  height: 228px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid #b99646;
-  background: var(--bg-cream);
-  box-shadow: 0 10px 24px rgba(44, 36, 27, 0.14);
+  padding: 4px;
+  background: #ffffff;
+  border: 2px solid #c5a04d;
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 160, 77, 0.25),
+    0 10px 24px rgba(44, 36, 27, 0.14);
 }
 
 .oval-photo-inner img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  object-position: center 16%;
+  object-position: center 14%;
   display: block;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1392,12 +1700,63 @@ body.locked {
   transform: scale(1.05);
 }
 
-.oval-floral-ornament {
+/* Bunga-1 di Bawah, Bunga-2 di Atas (Ditukar Kiri-Kanan antara Yongki & Mega) */
+.floral-slot {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 114px;
   pointer-events: none;
+  user-select: none;
+}
+
+.floral-slot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(34, 21, 12, 0.24));
+  animation: floralSway 6.5s ease-in-out infinite;
+}
+
+.floral-top-left {
+  z-index: 2;
+  top: 108px;
+  right: 134px;
+  transform: scaleX(-1);
+}
+
+.floral-top-right {
+  z-index: 2;
+  top: 108px;
+  right: 3px;
+}
+
+.floral-bottom-right {
+  z-index: 1;
+  bottom: 35px;
+  right: -30px;
+}
+
+.floral-bottom-left {
+  z-index: 1;
+  bottom: 35px;
+  left: -30px;
+  transform: scaleX(-1);
+}
+
+.floral-top-left img,
+.floral-bottom-left img {
+  animation-delay: -2.2s;
+}
+
+@keyframes floralSway {
+
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(3deg) translateY(-2.5px);
+  }
 }
 
 .arch-person-nickname {
@@ -1428,22 +1787,6 @@ body.locked {
 }
 
 /* ==================== FOOTER PENUTUP: SLIDESHOW & TERIMA KASIH ==================== */
-.footer {
-  text-align: center;
-}
-
-.sec-bg-footer {
-  padding: 3.5rem 1.1rem 5.5rem;
-  background:
-    linear-gradient(90deg,
-      rgba(78, 51, 76, 0.28) 0%,
-      rgba(124, 86, 120, 0.1) 14%,
-      rgba(124, 86, 120, 0.1) 86%,
-      rgba(78, 51, 76, 0.28) 100%),
-    #ede2d0;
-  border-top: 1px solid var(--border-ornament);
-}
-
 .thanks-arch-card {
   max-width: 410px;
   margin: 0 auto;

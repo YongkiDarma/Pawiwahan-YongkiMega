@@ -52,39 +52,76 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Efek Motion Halus Saat Scroll (IntersectionObserver)
-  const revealElements = document.querySelectorAll(".reveal");
-  if (revealElements.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
+  // 3. Replayable In/Out Animation untuk Semua Section (Kecuali Video Intro #cinematicStage)
+  const replaySections = Array.from(document.querySelectorAll(".replay-section"));
+  const visitedOnce = new WeakSet();
+
+  function triggerSectionReplay(section, rectTop) {
+    section.classList.remove("is-exiting");
+    section.classList.add("in-focus");
+
+    // Restart CSS animation pada .time-box & .reveal bila masuk kembali
+    const boxes = section.querySelectorAll(".time-box");
+    boxes.forEach((box) => {
+      box.style.animation = "none";
+      void box.offsetWidth;
+      box.style.animation = "";
+    });
+
+    const reveals = section.querySelectorAll(".reveal");
+    reveals.forEach((el) => {
+      el.classList.remove("visible");
+      void el.offsetWidth;
+      el.classList.add("visible");
+    });
+
+    if (typeof rectTop === "number") {
+      section.dataset.lastTop = String(rectTop);
+    }
+    visitedOnce.add(section);
+  }
+
+  if (replaySections.length > 0 && "IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+          const sec = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.16) {
+            triggerSectionReplay(sec, entry.boundingClientRect.top);
+          } else if (!entry.isIntersecting && visitedOnce.has(sec)) {
+            sec.classList.remove("in-focus");
+            sec.classList.add("is-exiting");
+            sec.querySelectorAll(".reveal").forEach((el) => el.classList.remove("visible"));
           }
         });
       },
-      { threshold: 0.15 }
+      {
+        threshold: [0, 0.16, 0.35],
+        rootMargin: "-6% 0px -6% 0px",
+      }
     );
-    revealElements.forEach((el) => observer.observe(el));
+
+    replaySections.forEach((sec) => sectionObserver.observe(sec));
   } else {
-    revealElements.forEach((el) => el.classList.add("visible"));
+    replaySections.forEach((sec) => triggerSectionReplay(sec, 0));
   }
 
-  // 4. Partikel Kelopak Ambient (Maksimal 10 elemen)
+  // 4. Partikel Kelopak Ambient (Maksimal 12 elemen)
   const ambientPetalLayer = document.getElementById("petalLayer");
   if (ambientPetalLayer) {
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 12; i++) {
       const petal = document.createElement("span");
       petal.className = "petal";
       petal.style.left = `${Math.random() * 100}%`;
-      petal.style.animationDuration = `${9 + Math.random() * 7}s`;
+      petal.style.animationDuration = `${8 + Math.random() * 7}s`;
       petal.style.animationDelay = `${Math.random() * 6}s`;
+      petal.style.setProperty("--swing", `${-35 + Math.random() * 70}px`);
+      petal.style.setProperty("--rotate", `${180 + Math.random() * 240}deg`);
       ambientPetalLayer.appendChild(petal);
     }
   }
 
-  // 5. Hitung Mundur (Countdown)
+  // 5. Hitung Mundur (08 Januari 2027 16:00 WITA)
   const countdownEl = document.getElementById("countdown");
   if (countdownEl && countdownEl.dataset.target) {
     const targetDate = new Date(countdownEl.dataset.target).getTime();
@@ -119,12 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const wishesList = document.getElementById("wishesList");
   const formStatus = document.getElementById("formStatus");
 
-  const localSummary = {
-    hadir: 0,
-    ragu: 0,
-    tidakHadir: 0,
-    totalRespon: 0,
-  };
+  const localSummary = { hadir: 0, ragu: 0, tidakHadir: 0, totalRespon: 0 };
 
   function updateSummaryUI(summaryObj) {
     const hadirEl = document.getElementById("countHadir");
@@ -143,8 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (val === "hadir") localSummary.hadir += 1;
     else if (val === "ragu") localSummary.ragu += 1;
     else if (val === "tidak hadir") localSummary.tidakHadir += 1;
-    localSummary.totalRespon =
-      localSummary.hadir + localSummary.ragu + localSummary.tidakHadir;
+    localSummary.totalRespon = localSummary.hadir + localSummary.ragu + localSummary.tidakHadir;
     updateSummaryUI(localSummary);
   }
 
@@ -159,11 +190,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <p>${escapeHTML(message)}</p>
     `;
-    if (prepend) {
-      wishesList.prepend(item);
-    } else {
-      wishesList.appendChild(item);
-    }
+    if (prepend) wishesList.prepend(item);
+    else wishesList.appendChild(item);
   }
 
   async function loadWishesFromSheet() {
@@ -197,16 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const name = document.getElementById("senderName")?.value.trim() || "";
       const attendance = document.getElementById("attendance")?.value || "";
       const message = document.getElementById("wishMessage")?.value.trim() || "";
-
       if (!name || !attendance || !message) return;
 
-      const payload = {
-        name,
-        attendance,
-        message,
-        timestamp: new Date().toISOString(),
-      };
-
+      const payload = { name, attendance, message, timestamp: new Date().toISOString() };
       renderWishItem(payload, true);
       applyAttendanceToLocalSummary(attendance);
 
@@ -258,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Galeri Our Moments (30 Foto: Auto Fade + Hide Strip + Geser Tanpa Scrollbar)
+  // 8. Galeri Our Moments (30 Foto)
   const TOTAL_MOMENTS = 30;
   const MOMENTS_INTERVAL_MS = 3500;
   const momentsList = Array.from({ length: TOTAL_MOMENTS }, (_, idx) => ({
@@ -299,13 +320,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         if (isStripDragged) return;
         selectMomentPhoto(idx, true);
-        restartMomentsAutoplay();
+        startMomentsAutoplay();
       });
       momentsThumbsStrip.appendChild(btn);
       thumbButtons.push(btn);
     });
 
-    // Geser kiri-kanan menggunakan drag mouse tanpa scrollbar
     let pointerDown = false;
     let startX = 0;
     let initialScrollLeft = 0;
@@ -322,9 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!pointerDown) return;
       pointerDown = false;
       momentsThumbsStrip.classList.remove("is-dragging");
-      setTimeout(() => {
-        isStripDragged = false;
-      }, 40);
+      setTimeout(() => { isStripDragged = false; }, 40);
     });
 
     momentsThumbsStrip.addEventListener("mousemove", (e) => {
@@ -358,9 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentPhotoIndex = (index + momentsList.length) % momentsList.length;
     const item = momentsList[currentPhotoIndex];
 
-    if (momentsCounter) {
-      momentsCounter.textContent = `${currentPhotoIndex + 1} / ${momentsList.length}`;
-    }
+    if (momentsCounter) momentsCounter.textContent = `${currentPhotoIndex + 1} / ${momentsList.length}`;
 
     if (momentsMainImg) {
       if (fadeSwapTimeout) {
@@ -383,15 +399,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const isActive = idx === currentPhotoIndex;
       btn.classList.toggle("active", isActive);
       if (isActive && momentsThumbsStrip && !momentsThumbsStrip.classList.contains("is-hidden")) {
-        const targetScroll =
-          btn.offsetLeft - momentsThumbsStrip.clientWidth / 2 + btn.clientWidth / 2;
+        const targetScroll = btn.offsetLeft - momentsThumbsStrip.clientWidth / 2 + btn.clientWidth / 2;
         momentsThumbsStrip.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
       }
     });
 
-    if (lightbox && lightbox.classList.contains("open")) {
-      syncLightboxPhoto(currentPhotoIndex);
-    }
+    if (lightbox && lightbox.classList.contains("open")) syncLightboxPhoto(currentPhotoIndex);
   }
 
   function stopMomentsAutoplay() {
@@ -410,19 +423,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }, MOMENTS_INTERVAL_MS);
   }
 
-  function restartMomentsAutoplay() {
-    startMomentsAutoplay();
-  }
-
   if (momentsToggleStripBtn && momentsThumbsStrip) {
     momentsToggleStripBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const willHide = !momentsThumbsStrip.classList.contains("is-hidden");
       momentsThumbsStrip.classList.toggle("is-hidden", willHide);
       momentsToggleStripBtn.setAttribute("aria-expanded", String(!willHide));
-      if (momentsToggleStripIcon) {
-        momentsToggleStripIcon.textContent = willHide ? "∧" : "∨";
-      }
+      if (momentsToggleStripIcon) momentsToggleStripIcon.textContent = willHide ? "∧" : "∨";
     });
   }
 
@@ -430,14 +437,14 @@ document.addEventListener("DOMContentLoaded", () => {
     momentsPrevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       selectMomentPhoto(currentPhotoIndex - 1, true);
-      restartMomentsAutoplay();
+      startMomentsAutoplay();
     });
   }
   if (momentsNextBtn) {
     momentsNextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       selectMomentPhoto(currentPhotoIndex + 1, true);
-      restartMomentsAutoplay();
+      startMomentsAutoplay();
     });
   }
 
@@ -464,9 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startMomentsAutoplay();
   }
 
-  if (momentsMainImg) {
-    momentsMainImg.addEventListener("click", () => openLightbox(currentPhotoIndex));
-  }
+  if (momentsMainImg) momentsMainImg.addEventListener("click", () => openLightbox(currentPhotoIndex));
   if (momentsExpandBtn) {
     momentsExpandBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -491,28 +496,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     let touchStartX = 0;
-    lightbox.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      },
-      { passive: true }
-    );
-    lightbox.addEventListener(
-      "touchend",
-      (e) => {
-        const deltaX = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(deltaX) > 45) {
-          selectMomentPhoto(deltaX > 0 ? currentPhotoIndex - 1 : currentPhotoIndex + 1, false);
-        }
-      },
-      { passive: true }
-    );
+    lightbox.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) selectMomentPhoto(deltaX > 0 ? currentPhotoIndex - 1 : currentPhotoIndex + 1, false);
+    }, { passive: true });
   }
 
   startMomentsAutoplay();
 
-  // 9. Video Motion Preloader -> Tampil Teks di Akhir Video & Lanjut dengan Scroll
+  // 9. Video Motion Preloader (bali-motion.mp4 diputar utuh tanpa replay observer)
   const preloader = document.getElementById("preloader");
   const coverCardWrap = document.getElementById("coverCardWrap");
   const mainContent = document.getElementById("mainContent");
@@ -548,9 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
       burstLayer.appendChild(petal);
     }
 
-    setTimeout(() => {
-      burstLayer.remove();
-    }, 8500);
+    setTimeout(() => burstLayer.remove(), 8500);
   }
 
   function finishOpenInvitation() {
@@ -562,14 +553,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     showEndingText();
-    if (preloader) {
-      preloader.classList.add("completed");
-    }
+    if (preloader) preloader.classList.add("completed");
     if (mainContent) {
       mainContent.classList.remove("main-hidden");
       mainContent.classList.add("main-visible");
     }
     document.body.classList.remove("locked");
+
+    const firstSection = document.getElementById("verseSection");
+    if (firstSection) triggerSectionReplay(firstSection, 0);
   }
 
   if (introVideo) {
@@ -603,13 +595,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (introVideo) {
         introVideo.currentTime = 0;
-        introVideo.play().catch(() => {
-          // Jika video gagal diputar, langsung tampilkan teks akhir & buka scroll
-          finishOpenInvitation();
-        });
+        introVideo.play().catch(() => finishOpenInvitation());
       }
 
-      // Cadangan aman jika metadata durasi video belum terbaca (video referensi berdurasi ~20 detik)
       const durationSec =
         introVideo && Number.isFinite(introVideo.duration) && introVideo.duration > 0
           ? introVideo.duration
@@ -618,7 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 10. Slideshow Salam Pembuka (5 Gambar di assets/slideshow/)
+  // 10. Slideshow Salam Pembuka
   const introSlides = Array.from(document.querySelectorAll(".intro-slide"));
   const introDots = Array.from(document.querySelectorAll(".intro-dot"));
   if (introSlides.length > 0) {
@@ -627,26 +615,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function goToIntroSlide(nextIdx) {
       currentSlideIdx = (nextIdx + introSlides.length) % introSlides.length;
-      introSlides.forEach((img, idx) => {
-        img.classList.toggle("active", idx === currentSlideIdx);
-      });
-      introDots.forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentSlideIdx);
-      });
+      introSlides.forEach((img, idx) => img.classList.toggle("active", idx === currentSlideIdx));
+      introDots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentSlideIdx));
     }
 
     function startIntroSlideshow() {
-      stopIntroSlideshow();
-      slideTimer = setInterval(() => {
-        goToIntroSlide(currentSlideIdx + 1);
-      }, 3500);
-    }
-
-    function stopIntroSlideshow() {
-      if (slideTimer) {
-        clearInterval(slideTimer);
-        slideTimer = null;
-      }
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToIntroSlide(currentSlideIdx + 1), 3500);
     }
 
     introDots.forEach((dot) => {
@@ -668,9 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let thanksIdx = 0;
     setInterval(() => {
       thanksIdx = (thanksIdx + 1) % thanksSlides.length;
-      thanksSlides.forEach((img, idx) => {
-        img.classList.toggle("active", idx === thanksIdx);
-      });
+      thanksSlides.forEach((img, idx) => img.classList.toggle("active", idx === thanksIdx));
     }, 3500);
   }
 
@@ -682,5 +655,31 @@ document.addEventListener("DOMContentLoaded", () => {
       '"': "&quot;",
       "'": "&#39;",
     }[m]));
+  }
+
+  // 12. Sinkronisasi Selang-Seling Section & Loop Halus Video Background Tetap
+  const panelSections = Array.from(document.querySelectorAll("#mainContent > section, #mainContent > footer"));
+  panelSections.forEach((sec, index) => {
+    const isEvenSection = (index + 1) % 2 === 0;
+    sec.classList.toggle("is-even", isEvenSection);
+    sec.classList.toggle("is-odd", !isEvenSection);
+  });
+
+  const panelBgVideo = document.getElementById("panelBgVideo");
+  if (panelBgVideo) {
+    panelBgVideo.muted = true;
+    panelBgVideo.loop = true;
+    panelBgVideo.play().catch(() => {});
+
+    let loopFadeTimer = null;
+    panelBgVideo.addEventListener("timeupdate", () => {
+      if (!panelBgVideo.duration || Number.isNaN(panelBgVideo.duration)) return;
+      const remaining = panelBgVideo.duration - panelBgVideo.currentTime;
+      if (remaining > 0 && remaining <= 0.25 && !panelBgVideo.classList.contains("is-loop-fading")) {
+        panelBgVideo.classList.add("is-loop-fading");
+        clearTimeout(loopFadeTimer);
+        loopFadeTimer = setTimeout(() => panelBgVideo.classList.remove("is-loop-fading"), 420);
+      }
+    });
   }
 });

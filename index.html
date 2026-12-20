@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Undangan Pawiwahan" />
   <meta property="og:title" content="Pawiwahan | Yongki &amp; Mega" />
   <meta property="og:description"
-    content="Minggu, 20 Desember 2026 • Kediaman Mempelai Pria, Badung, Bali. Mohon doa restu Bapak/Ibu/Saudara/i." />
+    content="Jumat, 08 Januari 2027 • Taman Ayu Sari, Badung, Bali. Mohon doa restu Bapak/Ibu/Saudara/i." />
   <meta property="og:image" content="https://DOMAIN-KAMU.pages.dev/assets/prewed-1.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -48,15 +48,21 @@
       <div class="left-showcase-content">
         <p class="left-kicker">The Pawiwahan Of</p>
         <h2 class="left-couple">Yongki &amp; Mega</h2>
-        <p class="left-date">20 . 12 . 2026</p>
+        <p class="left-date">08 . 01 . 2027</p>
       </div>
     </aside>
 
     <!-- Panel Kanan: Tampil di Desktop (sisi kanan) & 100% layar di HP -->
     <div class="right-panel">
+      <!-- Background Video Tetap untuk Seluruh Section Panel Kanan -->
+      <div class="panel-video-bg" aria-hidden="true">
+        <video id="panelBgVideo" src="assets/bali-motion-bg.mp4" autoplay muted loop playsinline
+          preload="metadata"></video>
+      </div>
+
       <!-- ==================== PRELOADER, VIDEO MOTION & COVER ==================== -->
       <div id="preloader" class="preloader">
-        <!-- Panggung Video Motion (Aktif saat Buka Undangan diklik) -->
+        <!-- Panggung Video Motion (Aktif saat Buka Undangan diklik - TIDAK ikut replay observer) -->
         <div id="cinematicStage" class="cinematic-stage">
           <video id="introVideo" class="hero-video" playsinline muted preload="auto">
             <source src="assets/bali-motion.mp4" type="video/mp4" />
@@ -72,7 +78,7 @@
               <span class="hero-amp">&amp;</span>
               <span>MEGA</span>
             </h2>
-            <p class="hero-date">20 . 12 . 2026</p>
+            <p class="hero-date">08 . 01 . 2027</p>
 
             <a href="#verseSection" id="scrollHint" class="scroll-mouse" aria-label="Scroll ke bawah">
               <span class="mouse-wheel">↓</span>
@@ -94,7 +100,7 @@
           <div class="cover-overlay-content">
             <p class="cover-kicker">The Pawiwahan Of</p>
             <h1 class="cover-couple-name">YONGKI &amp; MEGA</h1>
-            <p class="cover-date-text">20 . 12 . 2026</p>
+            <p class="cover-date-text">08 . 01 . 2027</p>
 
             <div class="cover-guest-box">
               <p class="cover-guest-label">Kepada Yth.<br />Bapak/Ibu/Saudara/i</p>
@@ -113,11 +119,11 @@
       </div>
 
       <!-- ==================== KONTEN UTAMA ==================== -->
+      <!-- ==================== KONTEN UTAMA ==================== -->
       <main id="mainContent" class="main-hidden">
-        <!-- Section 1A: Slideshow & Bait Sloka Rgveda X.85.42 -->
-        <section class="section verse-section sec-bg-verse" id="verseSection">
+        <!-- Section 1 (Ganjil - Solid): Slideshow & Bait Sloka Rgveda X.85.42 -->
+        <section class="section verse-section sec-bg-verse is-odd replay-section" id="verseSection">
           <div class="container reveal">
-            <!-- Frame Slideshow 5 Gambar di Folder assets/slideshow/ -->
             <div class="intro-slideshow" id="introSlideshow" aria-label="Galeri Pembuka">
               <div class="intro-slides-track">
                 <img src="assets/slideshow/slide-1.jpg" alt="Momen Pembuka 1" class="intro-slide active"
@@ -137,14 +143,12 @@
               </div>
             </div>
 
-            <!-- Monogram Inisial Mempelai -->
             <div class="couple-monogram" aria-hidden="true">
               <span class="mono-left">Y</span>
               <span class="mono-amp">&amp;</span>
               <span class="mono-right">M</span>
             </div>
 
-            <!-- Bait Sloka Rgveda X.85.42 -->
             <blockquote class="rgveda-box">
               <p class="rgveda-sanskrit">
                 Ihaiva stam ma vi yaustam,<br />
@@ -163,11 +167,10 @@
           </div>
         </section>
 
-        <!-- Section 1B + 2 (Gabungan): Om Swastiastu & Profil Mempelai -->
-        <section class="section couple-arch-section sec-bg-couple-arch">
+        <!-- Section 2 (Genap - Video Terlihat): Om Swastiastu & Profil Mempelai -->
+        <section class="section couple-arch-section sec-bg-couple-arch is-even replay-section" id="coupleSection">
           <div class="container">
             <div class="arch-unified-card reveal">
-              <!-- Siluet Emas Meru di Puncak Arch -->
               <svg class="meru-crest-svg" viewBox="0 0 120 110" width="64" height="58" aria-hidden="true">
                 <g fill="#b99646">
                   <polygon points="60,4 54,18 66,18" />
@@ -180,8 +183,7 @@
                 </g>
               </svg>
 
-              <!-- Salam Pembuka -->
-              <p class="bride-groom-heading">Bride &amp; Groom</p>
+              <p class="bride-groom-heading">Groom &amp; Bride</p>
               <p class="om-swastiastu">Om Swastiastu</p>
               <p class="arch-lead-text">
                 Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa / Tuhan Yang Maha Esa,
@@ -191,33 +193,20 @@
 
               <div class="arch-divider" aria-hidden="true"><span>✦</span></div>
 
-              <!-- Profil Mempelai 1 & 2 di Dalam Satu Bingkai Arch -->
               <div class="arch-couple-list">
                 <article class="arch-person reveal">
-                  <div class="oval-portrait-frame">
+                  <!-- Mempelai Pria: Yongki -->
+                  <div class="oval-portrait-frame groom-frame">
                     <div class="oval-photo-inner">
                       <img src="assets/groom.jpg" alt="Foto Mempelai Pria - Yongki Darma Saputra" loading="lazy" />
                     </div>
-                    <!-- Ornamen Bunga & Emas Sudut Bingkai Oval -->
-                    <svg class="oval-floral-ornament" viewBox="0 0 220 260" aria-hidden="true">
-                      <ellipse cx="110" cy="130" rx="86" ry="112" fill="none" stroke="#b99646" stroke-width="2.5" />
-                      <ellipse cx="110" cy="130" rx="91" ry="117" fill="none" stroke="#d8b96e" stroke-width="1"
-                        stroke-dasharray="4 3" />
-                      <!-- Kelopak Bunga Kiri Bawah -->
-                      <g transform="translate(34, 198)">
-                        <circle cx="0" cy="0" r="14" fill="#d9a8c9" opacity="0.92" />
-                        <circle cx="14" cy="12" r="11" fill="#e7c3dc" opacity="0.95" />
-                        <circle cx="-10" cy="14" r="10" fill="#c78bb4" opacity="0.9" />
-                        <circle cx="2" cy="4" r="4" fill="#f3d68a" />
-                      </g>
-                      <!-- Kelopak Bunga Kanan Atas -->
-                      <g transform="translate(185, 62)">
-                        <circle cx="0" cy="0" r="13" fill="#d9a8c9" opacity="0.92" />
-                        <circle cx="-12" cy="-10" r="10" fill="#e7c3dc" opacity="0.95" />
-                        <circle cx="9" cy="-12" r="9" fill="#c78bb4" opacity="0.9" />
-                        <circle cx="-2" cy="-3" r="3.5" fill="#f3d68a" />
-                      </g>
-                    </svg>
+
+                    <div class="floral-slot floral-top-left">
+                      <img src="assets/bingkai-bunga/bunga-2.png" alt="" aria-hidden="true" />
+                    </div>
+                    <div class="floral-slot floral-bottom-right">
+                      <img src="assets/bingkai-bunga/bunga-1.png" alt="" aria-hidden="true" />
+                    </div>
                   </div>
 
                   <span class="role-badge">Mempelai Pria</span>
@@ -227,36 +216,23 @@
                     Putra ketiga dari pasangan<br />
                     <strong>Made Darmayasa Tee</strong> &amp; <strong>Ni Wayan Sudani</strong>
                   </p>
-                  <p class="address">Gulingan, Mengwi, Badung</p>
                 </article>
 
                 <div class="arch-ampersand reveal">&amp;</div>
 
                 <article class="arch-person reveal">
-                  <div class="oval-portrait-frame">
+                  <!-- Mempelai Wanita: Mega -->
+                  <div class="oval-portrait-frame bride-frame">
                     <div class="oval-photo-inner">
                       <img src="assets/bride.jpg" alt="Foto Mempelai Wanita - Ni Kadek Mega Suwitri" loading="lazy" />
                     </div>
-                    <!-- Ornamen Bunga & Emas Sudut Bingkai Oval -->
-                    <svg class="oval-floral-ornament" viewBox="0 0 220 260" aria-hidden="true">
-                      <ellipse cx="110" cy="130" rx="86" ry="112" fill="none" stroke="#b99646" stroke-width="2.5" />
-                      <ellipse cx="110" cy="130" rx="91" ry="117" fill="none" stroke="#d8b96e" stroke-width="1"
-                        stroke-dasharray="4 3" />
-                      <!-- Kelopak Bunga Kiri Bawah -->
-                      <g transform="translate(34, 198)">
-                        <circle cx="0" cy="0" r="14" fill="#d9a8c9" opacity="0.92" />
-                        <circle cx="14" cy="12" r="11" fill="#e7c3dc" opacity="0.95" />
-                        <circle cx="-10" cy="14" r="10" fill="#c78bb4" opacity="0.9" />
-                        <circle cx="2" cy="4" r="4" fill="#f3d68a" />
-                      </g>
-                      <!-- Kelopak Bunga Kanan Atas -->
-                      <g transform="translate(185, 62)">
-                        <circle cx="0" cy="0" r="13" fill="#d9a8c9" opacity="0.92" />
-                        <circle cx="-12" cy="-10" r="10" fill="#e7c3dc" opacity="0.95" />
-                        <circle cx="9" cy="-12" r="9" fill="#c78bb4" opacity="0.9" />
-                        <circle cx="-2" cy="-3" r="3.5" fill="#f3d68a" />
-                      </g>
-                    </svg>
+
+                    <div class="floral-slot floral-top-right">
+                      <img src="assets/bingkai-bunga/bunga-2.png" alt="" aria-hidden="true" />
+                    </div>
+                    <div class="floral-slot floral-bottom-left">
+                      <img src="assets/bingkai-bunga/bunga-1.png" alt="" aria-hidden="true" />
+                    </div>
                   </div>
 
                   <span class="role-badge">Mempelai Wanita</span>
@@ -266,94 +242,44 @@
                     Putri kedua dari pasangan<br />
                     <strong>I Nengah Ari</strong> &amp; <strong>Ni Luh Putu Andayani</strong>
                   </p>
-                  <p class="address">Badung, Bali</p>
                 </article>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Section: Galeri Foto Prewedding (Our Moments - 30 Foto) -->
-        <section class="section gallery-section sec-bg-gallery" id="gallerySection">
-          <div class="container">
-            <div class="reveal">
-              <p class="section-tag">Momen Bahagia</p>
-              <h2 class="moments-heading">Our Moments</h2>
-              <div class="divider-bali"><span>✦</span></div>
-            </div>
-
-            <div class="moments-viewer reveal" id="momentsViewer">
-              <!-- Tampilan Foto Utama -->
-              <div class="moments-main-stage">
-                <img id="momentsMainImg" src="assets/moments/foto-1.jpg" alt="Momen Bahagia Yongki & Mega #1" />
-
-                <!-- Tombol Fullscreen / Lightbox di Pojok Kiri Atas -->
-                <button type="button" id="momentsExpandBtn" class="moments-expand-btn" aria-label="Perbesar Foto"
-                  title="Lihat Layar Penuh">
-                  ⛶
-                </button>
-
-                <!-- Penghitung Foto (1 / 30) -->
-                <span class="moments-counter" id="momentsCounter">1 / 30</span>
-
-                <!-- Tombol Hide / Show Strip Thumbnail di Pojok Kiri Bawah -->
-                <button type="button" id="momentsToggleStripBtn" class="moments-toggle-strip-btn" aria-expanded="true"
-                  aria-controls="momentsThumbsStrip" aria-label="Sembunyikan atau Tampilkan Thumbnail"
-                  title="Sembunyikan / Tampilkan Galeri Bawah">
-                  <span id="momentsToggleStripIcon">∨</span>
-                </button>
-
-                <!-- Panah Navigasi Kiri & Kanan -->
-                <button type="button" id="momentsPrevBtn" class="moments-arrow moments-prev"
-                  aria-label="Foto Sebelumnya">
-                  &#10094;
-                </button>
-                <button type="button" id="momentsNextBtn" class="moments-arrow moments-next"
-                  aria-label="Foto Berikutnya">
-                  &#10095;
-                </button>
-              </div>
-
-              <!-- Strip Thumbnail di Bawah (Bisa Digeser Kiri-Kanan Tanpa Scrollbar & Bisa Di-Hide) -->
-              <div class="moments-thumbs-strip" id="momentsThumbsStrip" role="tablist" aria-label="Pilih Foto Momen">
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 3: Waktu & Hitung Mundur -->
-        <section class="section event-section sec-bg-event">
+        <!-- Section 3 (Ganjil - Solid): Rangkaian Acara -->
+        <section class="section event-section sec-bg-event is-odd replay-section" id="eventSection">
           <div class="container">
             <div class="event-card reveal">
               <p class="section-tag">Rangkaian Acara</p>
               <h2>Resepsi Pawiwahan</h2>
               <div class="divider-bali"><span>✦</span></div>
 
-              <p class="event-date">Minggu, 20 Desember 2026</p>
-              <p class="event-time">Pukul 11.00 WITA – Selesai</p>
+              <p class="event-date">Jumat, 08 Januari 2027</p>
+              <p class="event-time">Pukul 16.00 WITA – Selesai</p>
               <p class="event-place">
-                <strong>Kediaman Mempelai Pria</strong><br />
+                <strong>Taman Ayu Sari</strong><br />
                 Gulingan, Mengwi, Badung, Bali
               </p>
 
-              <!-- Countdown Timer -->
-              <div class="countdown" id="countdown" data-target="2026-12-20T11:00:00+08:00">
+              <div class="countdown" id="countdown" data-target="2027-01-08T16:00:00+08:00">
                 <div class="time-box"><span id="days">00</span><small>Hari</small></div>
                 <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
                 <div class="time-box"><span id="minutes">00</span><small>Menit</small></div>
                 <div class="time-box"><span id="seconds">00</span><small>Detik</small></div>
               </div>
 
-              <a href="https://maps.google.com/?q=-8.5419,115.1726" target="_blank" rel="noopener noreferrer"
-                class="btn-outline">
+              <a href="https://maps.google.com/?q=-8.538210031880988,115.1739136631368" target="_blank"
+                rel="noopener noreferrer" class="btn-outline">
                 Buka Google Maps
               </a>
             </div>
           </div>
         </section>
 
-        <!-- Section 4: RSVP & Ucapan -->
-        <section class="section rsvp-section sec-bg-rsvp">
+        <!-- Section 4 (Genap - Video Terlihat): Konfirmasi & Doa Restu -->
+        <section class="section rsvp-section sec-bg-rsvp is-even replay-section" id="rsvpSection">
           <div class="container reveal">
             <p class="section-tag">Konfirmasi &amp; Doa Restu</p>
             <h2>Ucapan &amp; Kehadiran</h2>
@@ -372,7 +298,6 @@
               <p id="formStatus" class="form-status"></p>
             </form>
 
-            <!-- Rekap Otomatis Jumlah Tamu Hadir -->
             <div class="rsvp-summary" id="rsvpSummary">
               <div class="summary-chip">
                 <strong id="countHadir">0</strong>
@@ -404,8 +329,8 @@
           </div>
         </section>
 
-        <!-- Section 5: Amplop Digital -->
-        <section class="section gift-section sec-bg-gift" id="giftSection">
+        <!-- Section 5 (Ganjil - Solid): Tanda Kasih / Amplop Digital -->
+        <section class="section gift-section sec-bg-gift is-odd replay-section" id="giftSection">
           <div class="container reveal">
             <p class="section-tag">Tanda Kasih</p>
             <h2>Amplop Digital</h2>
@@ -416,8 +341,11 @@
 
             <div class="gift-grid">
               <article class="gift-card">
-                <span class="bank-name">Bank BCA</span>
-                <p class="acc-number" id="accBca">1234567890</p>
+                <div class="bank-header">
+                  <img src="assets/BCA-logo.webp" alt="Logo BCA" class="bank-logo" loading="lazy" />
+                  <span class="bank-name">Bank BCA</span>
+                </div>
+                <p class="acc-number" id="accBca">7730327620</p>
                 <p class="acc-holder">a.n. Yongki Darma Saputra</p>
                 <button type="button" class="btn-outline btn-copy" data-copy-target="accBca">
                   Salin Nomor Rekening
@@ -425,8 +353,11 @@
               </article>
 
               <article class="gift-card">
-                <span class="bank-name">Bank Mandiri / E-Wallet</span>
-                <p class="acc-number" id="accMandiri">0987654321</p>
+                <div class="bank-header">
+                  <img src="assets/BCA-logo.webp" alt="Logo BCA" class="bank-logo" loading="lazy" />
+                  <span class="bank-name">Bank BCA</span>
+                </div>
+                <p class="acc-number" id="accMandiri">4040570468</p>
                 <p class="acc-holder">a.n. Ni Kadek Mega Suwitri</p>
                 <button type="button" class="btn-outline btn-copy" data-copy-target="accMandiri">
                   Salin Nomor Rekening
@@ -436,11 +367,52 @@
           </div>
         </section>
 
-        <!-- Footer Penutup: Slideshow Memudar & Ucapan Terima Kasih -->
-        <footer class="footer sec-bg-footer">
+        <!-- Section 6 (Genap - Video Terlihat): Momen Bahagia / Galeri -->
+        <section class="section gallery-section sec-bg-gallery is-even replay-section" id="gallerySection">
+          <div class="container">
+            <div class="reveal">
+              <p class="section-tag">Momen Bahagia</p>
+              <h2 class="moments-heading">Our Moments</h2>
+              <div class="divider-bali"><span>✦</span></div>
+            </div>
+
+            <div class="moments-viewer reveal" id="momentsViewer">
+              <div class="moments-main-stage">
+                <img id="momentsMainImg" src="assets/moments/foto-1.jpg" alt="Momen Bahagia Yongki & Mega #1" />
+
+                <button type="button" id="momentsExpandBtn" class="moments-expand-btn" aria-label="Perbesar Foto"
+                  title="Lihat Layar Penuh">
+                  ⛶
+                </button>
+
+                <span class="moments-counter" id="momentsCounter">1 / 30</span>
+
+                <button type="button" id="momentsToggleStripBtn" class="moments-toggle-strip-btn" aria-expanded="true"
+                  aria-controls="momentsThumbsStrip" aria-label="Sembunyikan atau Tampilkan Thumbnail"
+                  title="Sembunyikan / Tampilkan Galeri Bawah">
+                  <span id="momentsToggleStripIcon">∨</span>
+                </button>
+
+                <button type="button" id="momentsPrevBtn" class="moments-arrow moments-prev"
+                  aria-label="Foto Sebelumnya">
+                  &#10094;
+                </button>
+                <button type="button" id="momentsNextBtn" class="moments-arrow moments-next"
+                  aria-label="Foto Berikutnya">
+                  &#10095;
+                </button>
+              </div>
+
+              <div class="moments-thumbs-strip" id="momentsThumbsStrip" role="tablist" aria-label="Pilih Foto Momen">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7 (Ganjil - Solid): Ucapan Terimakasih -->
+        <footer class="footer sec-bg-footer is-odd replay-section" id="footerSection">
           <div class="container reveal">
             <div class="thanks-arch-card">
-              <!-- Slideshow Foto Berganti-ganti dengan Efek Fade ke Bawah -->
               <div class="thanks-slideshow" id="thanksSlideshow" aria-label="Galeri Penutup">
                 <img src="assets/prewed-1.jpg" alt="Momen Bahagia 1" class="thanks-slide active" loading="lazy" />
                 <img src="assets/prewed-2.jpg" alt="Momen Bahagia 2" class="thanks-slide" loading="lazy" />
@@ -449,7 +421,6 @@
                 <div class="thanks-photo-fade" aria-hidden="true"></div>
               </div>
 
-              <!-- Teks Ucapan Terima Kasih -->
               <div class="thanks-body">
                 <h2 class="thanks-heading">Terima Kasih</h2>
                 <p class="thanks-lead">
